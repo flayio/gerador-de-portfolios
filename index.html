@@ -254,13 +254,13 @@
         <div class="checkbox-row">
           <label class="checkbox-label" for="use-avatar">
             <input type="checkbox" id="use-avatar" checked onchange="render()">
-            <span>Incluir avatar geométrico em SVG</span>
+            <span>Incluir avatar geométrico da inicial</span>
           </label>
           <button type="button" class="small" onclick="randomizeAvatar()">Sortear outro</button>
         </div>
-        <div class="avatar-controls" id="avatar-controls">
+        <div class="avatar-controls">
           <div class="avatar-mini-preview" id="avatar-mini-preview"></div>
-          <span style="font-size: 0.8rem; color: var(--muted);">Gera um SVG leve e simétrico usando a cor de destaque.</span>
+          <span style="font-size: 0.8rem; color: var(--muted);">Usa a primeira letra do nome em formas geométricas SVG.</span>
         </div>
       </div>
 
@@ -296,6 +296,46 @@
   <script>
     let avatarSeed = Math.floor(Math.random() * 1000000);
 
+    const LETTER_GRID = {
+      A: "0111010001111111000110001",
+      B: "1111010001111101000111110",
+      C: "0111110000100001000001111",
+      D: "1111010001100011000111110",
+      E: "1111110000111101000011111",
+      F: "1111110000111101000010000",
+      G: "0111110000101111000101110",
+      H: "1000110001111111000110001",
+      I: "1111100100001000010011111",
+      J: "0011100010000101001001100",
+      K: "1000110010111001001010001",
+      L: "1000010000100001000011111",
+      M: "1000111011101011000110001",
+      N: "1000111001101011001110001",
+      O: "0111010001100011000101110",
+      P: "1111010001111101000010000",
+      Q: "0111010001100011001001101",
+      R: "1111010001111101001010001",
+      S: "0111110000011100000111110",
+      T: "1111100100001000010000100",
+      U: "1000110001100011000101110",
+      V: "1000110001100010101000100",
+      W: "1000110001101011101110001",
+      X: "1000101010001000101010001",
+      Y: "1000101010001000010000100",
+      Z: "1111100010001000100011111",
+      "0": "0111010011101011100101110",
+      "1": "0010001100001000010001110",
+      "2": "0111010001001100100011111",
+      "3": "1111000001011100000111110",
+      "4": "1001010010111110001000010",
+      "5": "1111110000111100000111110",
+      "6": "0111010000111101000101110",
+      "7": "1111100001000100010000100",
+      "8": "0111010001011101000101110",
+      "9": "0111010001011110000101110",
+      "*": "0010001010100010101000100"
+    };
+
     let projects = [
       { title: "Redesign App Financeiro", desc: "Simplificação do fluxo de pagamentos e redução de 30% no tempo de tarefa.", url: "https://exemplo.com/projeto1" },
       { title: "Sistema de Ícones Geométricos", desc: "Biblioteca com 120 ícones vetoriais em grid de 24px.", url: "https://exemplo.com/projeto2" }
@@ -327,53 +367,71 @@
       };
     }
 
-    function generateGeometricAvatarSVG(seed, accentColor, isDark) {
+    function getInitialChar(nameStr) {
+      const normalized = String(nameStr || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toUpperCase();
+      const match = normalized.match(/[A-Z0-9]/);
+      return match ? match[0] : "*";
+    }
+
+    function generateGeometricInitialSVG(nameStr, seed, accentColor, isDark) {
       const rand = mulberry32(seed);
+      const char = getInitialChar(nameStr);
+      const pattern = LETTER_GRID[char] || LETTER_GRID["*"];
+
       const grid = 5;
-      const cell = 16;
-      const pad = 10;
+      const cell = 14;
+      const pad = 15;
       const size = pad * 2 + grid * cell;
 
       const bgFill = isDark ? "#18181b" : "#ffffff";
-      const secondaryFill = isDark ? "#3f3f46" : "#d4d4d8";
+      const gridDotFill = isDark ? "#27272a" : "#f4f4f5";
+      const secondaryFill = isDark ? "#52525b" : "#a1a1aa";
+
+      // 0: blocos arredondados, 1: círculos, 2: misto geométrico, 3: diamantes/triângulos
+      const styleMode = Math.floor(rand() * 4);
       const shapes = [];
 
-      // Fundo arredondado
       shapes.push(`<rect x="0" y="0" width="${size}" height="${size}" rx="20" fill="${bgFill}"/>`);
 
-      // Matriz simétrica horizontalmente (3 colunas independentes espelhadas)
       for (let row = 0; row < grid; row++) {
-        for (let col = 0; col < 3; col++) {
-          const r = rand();
-          if (r < 0.32) continue;
+        for (let col = 0; col < grid; col++) {
+          const active = pattern[row * grid + col] === "1";
+          const x = pad + col * cell;
+          const y = pad + row * cell;
+          const cx = (x + cell / 2).toFixed(1);
+          const cy = (y + cell / 2).toFixed(1);
 
-          const fill = rand() < 0.62 ? accentColor : secondaryFill;
-          const op = (0.75 + rand() * 0.25).toFixed(2);
-          const shapeType = Math.floor(rand() * 3);
-
-          const colsToDraw = col === 2 ? [2] : [col, grid - 1 - col];
-          for (const targetCol of colsToDraw) {
-            const x = pad + targetCol * cell;
-            const y = pad + row * cell;
-            if (shapeType === 0) {
-              shapes.push(`<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${fill}" opacity="${op}"/>`);
-            } else if (shapeType === 1) {
-              const cx = (x + cell / 2).toFixed(1);
-              const cy = (y + cell / 2).toFixed(1);
-              const rad = (cell * 0.44).toFixed(1);
-              shapes.push(`<circle cx="${cx}" cy="${cy}" r="${rad}" fill="${fill}" opacity="${op}"/>`);
-            } else {
-              const rot = Math.floor(rand() * 4) * 90;
-              const cx = (x + cell / 2).toFixed(1);
-              const cy = (y + cell / 2).toFixed(1);
-              const pts = `${x + 1},${y + cell - 1} ${x + cell - 1},${y + cell - 1} ${x + 1},${y + 1}`;
-              shapes.push(`<polygon points="${pts}" fill="${fill}" opacity="${op}" transform="rotate(${rot} ${cx} ${cy})"/>`);
+          if (!active) {
+            if (styleMode === 1 || styleMode === 2) {
+              shapes.push(`<circle cx="${cx}" cy="${cy}" r="1.8" fill="${gridDotFill}"/>`);
             }
+            continue;
+          }
+
+          const fill = rand() < 0.78 ? accentColor : secondaryFill;
+          const op = (0.86 + rand() * 0.14).toFixed(2);
+          const primitive = styleMode === 2 ? Math.floor(rand() * 3) : styleMode;
+
+          if (primitive === 0) {
+            shapes.push(`<rect x="${x + 1}" y="${y + 1}" width="${cell - 2}" height="${cell - 2}" rx="3" fill="${fill}" opacity="${op}"/>`);
+          } else if (primitive === 1) {
+            const rad = (cell * 0.43).toFixed(1);
+            shapes.push(`<circle cx="${cx}" cy="${cy}" r="${rad}" fill="${fill}" opacity="${op}"/>`);
+          } else if (primitive === 2) {
+            const rot = Math.floor(rand() * 4) * 90;
+            const pts = `${x + 1},${y + cell - 1} ${x + cell - 1},${y + cell - 1} ${x + 1},${y + 1}`;
+            shapes.push(`<polygon points="${pts}" fill="${fill}" opacity="${op}" transform="rotate(${rot} ${cx} ${cy})"/>`);
+          } else {
+            const pts = `${cx},${y + 1} ${x + cell - 1},${cy} ${cx},${y + cell - 1} ${x + 1},${cy}`;
+            shapes.push(`<polygon points="${pts}" fill="${fill}" opacity="${op}"/>`);
           }
         }
       }
 
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="72" height="72" role="img" aria-label="Avatar geométrico">${shapes.join("")}</svg>`;
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="72" height="72" role="img" aria-label="Avatar inicial ${char}">${shapes.join("")}</svg>`;
     }
 
     function randomizeAvatar() {
@@ -438,7 +496,8 @@
     }
 
     function buildOutputHTML() {
-      const name = escapeHTML(document.getElementById("name").value.trim() || "Seu Nome");
+      const rawName = document.getElementById("name").value.trim() || "Seu Nome";
+      const name = escapeHTML(rawName);
       const role = escapeHTML(document.getElementById("role").value.trim());
       const bio = escapeHTML(document.getElementById("bio").value.trim());
       const useAvatar = document.getElementById("use-avatar").checked;
@@ -452,7 +511,7 @@
       const text = isDark ? "#f4f4f5" : "#18181b";
       const muted = isDark ? "#a1a1aa" : "#52525b";
 
-      const avatarSVG = useAvatar ? generateGeometricAvatarSVG(avatarSeed, accent, isDark) : "";
+      const avatarSVG = useAvatar ? generateGeometricInitialSVG(rawName, avatarSeed, accent, isDark) : "";
 
       const projectsHTML = projects
         .filter(p => p.title.trim())
@@ -543,13 +602,14 @@
     }
 
     function render() {
+      const rawName = document.getElementById("name").value.trim() || "Seu Nome";
       const useAvatar = document.getElementById("use-avatar").checked;
       const theme = document.getElementById("theme").value;
       const accent = document.getElementById("accent").value;
       const mini = document.getElementById("avatar-mini-preview");
 
       mini.style.opacity = useAvatar ? "1" : "0.35";
-      mini.innerHTML = generateGeometricAvatarSVG(avatarSeed, accent, theme === "dark");
+      mini.innerHTML = generateGeometricInitialSVG(rawName, avatarSeed, accent, theme === "dark");
       document.getElementById("preview").srcdoc = buildOutputHTML();
     }
 
