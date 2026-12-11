@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Gerador gratuito e estático de mini-portfólio em HTML único, com avatar geométrico da inicial, preview ao vivo e exportação direta.">
-  <title>Portfolios.com.br - Gerador de Mini-Portfólio</title>
+  <meta name="description" content="Gerador gratuito e estático de mini-portfólio em HTML único, com avatar geométrico da inicial, preview ao vivo e exportação direta para portfolios.com.br.">
+  <title>Gerador de Mini-Portfólio — portfolios.com.br</title>
   <style>
     :root {
       --bg: #f4f4f5;
@@ -37,6 +37,8 @@
     }
 
     header h1 { font-size: 1.1rem; font-weight: 700; }
+    header h1 a { color: inherit; text-decoration: none; }
+    header h1 a:hover { opacity: 0.75; }
     header span { font-size: 0.85rem; color: var(--muted); }
 
     .actions { display: flex; gap: 0.75rem; }
@@ -226,7 +228,7 @@
 
   <header>
     <div>
-      <h1><a href="https://portfolios.com.br">portfolios.com.br</a></h1>
+      <h1><a href="https://portfolios.com.br/">portfolios.com.br</a></h1>
       <span>Gerador de mini-portfólio estático (100% no navegador)</span>
     </div>
     <div class="actions">
@@ -552,7 +554,7 @@
       background: ${bg};
       color: ${text};
       line-height: 1.6;
-      padding: 3rem 1.25rem;
+      padding: 3rem 1.25rem 2rem;
     }
     main { max-width: 560px; margin: 0 auto; }
     header { margin-bottom: 2.25rem; }
@@ -602,6 +604,20 @@
       transition: border-color 0.15s, background 0.15s;
     }
     .btn:hover { border-color: ${accent}; color: ${accent}; }
+    footer {
+      margin-top: 3rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid ${border};
+      text-align: center;
+      font-size: 0.8rem;
+      color: ${muted};
+    }
+    footer a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    footer a:hover { color: ${accent}; }
   </style>
 </head>
 <body>
@@ -618,6 +634,7 @@
     </header>
     ${projectsHTML ? `<section><h2>Projetos em destaque</h2><div class="stack">${projectsHTML}</div></section>` : ""}
     ${linksHTML ? `<section><h2>Links</h2><div class="stack">${linksHTML}</div></section>` : ""}
+    <footer>Página criada através do <a href="https://portfolios.com.br/">portfolios.com.br</a></footer>
   </main>
 </body>
 </html>`;
