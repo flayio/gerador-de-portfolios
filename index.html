@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Gerador gratuito e estático de mini-portfólio em HTML único, com avatar geométrico da inicial, preview ao vivo e exportação direta para portfolios.com.br.">
   <title>Gerador de Mini-Portfólio — portfolios.com.br</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f4f4f5;
@@ -28,7 +32,7 @@
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 1rem 1.5rem;
+      padding: 1.15rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -36,10 +40,26 @@
       gap: 1rem;
     }
 
-    header h1 { font-size: 1.1rem; font-weight: 700; }
-    header h1 a { color: inherit; text-decoration: none; }
-    header h1 a:hover { opacity: 0.75; }
-    header span { font-size: 0.85rem; color: var(--muted); }
+    header h1 {
+      font-family: "Bricolage Grotesque", sans-serif;
+      font-weight: 600;
+      font-size: 1.65rem;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    header h1 a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.18s ease;
+    }
+
+    header h2 {
+      font-size: 0.98rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
 
     .actions { display: flex; gap: 0.75rem; }
 
@@ -96,8 +116,9 @@
       padding: 1.5rem;
     }
 
-    .panel h2 {
-      font-size: 1rem;
+    .panel h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
       margin-bottom: 1rem;
       padding-bottom: 0.5rem;
       border-bottom: 1px solid var(--border);
@@ -169,6 +190,7 @@
       font-family: inherit;
       font-size: 0.9rem;
       background: #fafafa;
+      color: var(--text);
     }
 
     textarea { resize: vertical; min-height: 70px; }
@@ -217,7 +239,7 @@
 
     iframe {
       width: 100%;
-      height: 640px;
+      height: 660px;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: #fff;
@@ -228,8 +250,8 @@
 
   <header>
     <div>
-      <h1><a href="https://portfolios.com.br/">portfolios.com.br</a></h1>
-      <span>Gerador gratuito de mini-portfólio estático (100% no navegador)</span>
+      <h1><a href="https://portfolios.com.br/" id="brand-link">portfolios.com.br</a></h1>
+      <h2>Gerador gratuito de mini-portfólio estático (100% no navegador)</h2>
     </div>
     <div class="actions">
       <button type="button" onclick="copyHTML()">Copiar HTML</button>
@@ -239,7 +261,7 @@
 
   <main>
     <section class="panel">
-      <h2>1. Seus dados</h2>
+      <h3>1. Seus dados</h3>
       <div class="field">
         <label for="name">Nome ou marca</label>
         <input type="text" id="name" value="Mariana Costa" oninput="render()">
@@ -267,12 +289,35 @@
         </div>
       </div>
 
+      <div class="field">
+        <label for="font">Fonte da página (Google Fonts)</label>
+        <select id="font" onchange="render()">
+          <option value="Inter">Inter</option>
+          <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+          <option value="Space Grotesk">Space Grotesk</option>
+          <option value="Syne">Syne</option>
+          <option value="Playfair Display">Playfair Display</option>
+          <option value="Cormorant Garamond">Cormorant Garamond</option>
+          <option value="DM Sans">DM Sans</option>
+          <option value="Bricolage Grotesque">Bricolage Grotesque</option>
+          <option value="Outfit">Outfit</option>
+          <option value="JetBrains Mono">JetBrains Mono</option>
+        </select>
+      </div>
+
       <div class="row-2 field">
         <div>
-          <label for="theme">Tema</label>
+          <label for="theme">Tema de cores</label>
           <select id="theme" onchange="render()">
-            <option value="light">Claro</option>
-            <option value="dark">Escuro</option>
+            <option value="light">Claro (Neutro)</option>
+            <option value="dark">Escuro (Neutro)</option>
+            <option value="paper">Papel Quente (Claro)</option>
+            <option value="mint">Menta Suave (Claro)</option>
+            <option value="lavender">Lavanda Claro (Claro)</option>
+            <option value="slate">Ardósia (Escuro)</option>
+            <option value="forest">Floresta Profunda (Escuro)</option>
+            <option value="navy">Marinho Noturno (Escuro)</option>
+            <option value="espresso">Carvão Quente (Escuro)</option>
           </select>
         </div>
         <div>
@@ -281,22 +326,161 @@
         </div>
       </div>
 
-      <h2 style="margin-top: 1.5rem;">2. Projetos em destaque</h2>
+      <h3 style="margin-top: 1.5rem;">2. Projetos em destaque</h3>
       <div id="projects-list"></div>
       <button type="button" class="small" onclick="addProject()">+ Adicionar projeto</button>
 
-      <h2 style="margin-top: 1.5rem;">3. Links e contato</h2>
+      <h3 style="margin-top: 1.5rem;">3. Links e contato</h3>
       <div id="links-list"></div>
       <button type="button" class="small" onclick="addLink()">+ Adicionar link</button>
     </section>
 
     <section class="panel preview-container">
-      <h2>Preview ao vivo</h2>
+      <h3>Preview ao vivo</h3>
       <iframe id="preview" title="Preview do portfólio"></iframe>
     </section>
   </main>
 
   <script>
+    // Brincadeira de cor no hover do H1
+    const brandLink = document.getElementById("brand-link");
+    const hoverPalette = [
+      "#2563eb", "#7c3aed", "#db2777", "#dc2626",
+      "#d97706", "#059669", "#0891b2", "#4f46e5"
+    ];
+    let lastColorIndex = -1;
+
+    brandLink.addEventListener("mouseenter", () => {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * hoverPalette.length);
+      } while (idx === lastColorIndex);
+      lastColorIndex = idx;
+      brandLink.style.color = hoverPalette[idx];
+    });
+
+    brandLink.addEventListener("mouseleave", () => {
+      brandLink.style.color = "";
+    });
+
+    const GOOGLE_FONTS = {
+      "Inter": {
+        url: "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap",
+        css: "'Inter', sans-serif"
+      },
+      "Plus Jakarta Sans": {
+        url: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap",
+        css: "'Plus Jakarta Sans', sans-serif"
+      },
+      "Space Grotesk": {
+        url: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap",
+        css: "'Space Grotesk', sans-serif"
+      },
+      "Syne": {
+        url: "https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&display=swap",
+        css: "'Syne', sans-serif"
+      },
+      "Playfair Display": {
+        url: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap",
+        css: "'Playfair Display', serif"
+      },
+      "Cormorant Garamond": {
+        url: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap",
+        css: "'Cormorant Garamond', serif"
+      },
+      "DM Sans": {
+        url: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap",
+        css: "'DM Sans', sans-serif"
+      },
+      "Bricolage Grotesque": {
+        url: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap",
+        css: "'Bricolage Grotesque', sans-serif"
+      },
+      "Outfit": {
+        url: "https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap",
+        css: "'Outfit', sans-serif"
+      },
+      "JetBrains Mono": {
+        url: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap",
+        css: "'JetBrains Mono', monospace"
+      }
+    };
+
+    const THEMES = {
+      light: {
+        isDark: false,
+        bg: "#fafafa",
+        card: "#ffffff",
+        border: "#e4e4e7",
+        text: "#18181b",
+        muted: "#52525b"
+      },
+      dark: {
+        isDark: true,
+        bg: "#09090b",
+        card: "#18181b",
+        border: "#27272a",
+        text: "#f4f4f5",
+        muted: "#a1a1aa"
+      },
+      paper: {
+        isDark: false,
+        bg: "#f5f2eb",
+        card: "#fffdf9",
+        border: "#e2dcd0",
+        text: "#1c1917",
+        muted: "#57534e"
+      },
+      mint: {
+        isDark: false,
+        bg: "#eef6f2",
+        card: "#ffffff",
+        border: "#cfe3d8",
+        text: "#0f291e",
+        muted: "#3b5e4f"
+      },
+      lavender: {
+        isDark: false,
+        bg: "#f3f1fa",
+        card: "#ffffff",
+        border: "#ddd8f0",
+        text: "#1e1b33",
+        muted: "#524d73"
+      },
+      slate: {
+        isDark: true,
+        bg: "#0f172a",
+        card: "#1e293b",
+        border: "#334155",
+        text: "#f8fafc",
+        muted: "#94a3b8"
+      },
+      forest: {
+        isDark: true,
+        bg: "#0b1914",
+        card: "#132a22",
+        border: "#224538",
+        text: "#ecfdf5",
+        muted: "#99c2b2"
+      },
+      navy: {
+        isDark: true,
+        bg: "#0a1024",
+        card: "#131c3d",
+        border: "#233266",
+        text: "#eef2ff",
+        muted: "#9aa8d6"
+      },
+      espresso: {
+        isDark: true,
+        bg: "#171412",
+        card: "#241f1c",
+        border: "#3b332e",
+        text: "#f5f2ef",
+        muted: "#b5aca5"
+      }
+    };
+
     let avatarSeed = Math.floor(Math.random() * 1000000);
 
     const LETTER_GRID = {
@@ -379,7 +563,7 @@
       return match ? match[0] : "*";
     }
 
-    function generateGeometricInitialSVG(nameStr, seed, accentColor, isDark) {
+    function generateGeometricInitialSVG(nameStr, seed, accentColor, themeObj) {
       const rand = mulberry32(seed);
       const char = getInitialChar(nameStr);
       const pattern = LETTER_GRID[char] || LETTER_GRID["*"];
@@ -389,9 +573,9 @@
       const pad = 15;
       const size = pad * 2 + grid * cell;
 
-      const bgFill = isDark ? "#18181b" : "#ffffff";
-      const gridDotFill = isDark ? "#27272a" : "#f4f4f5";
-      const secondaryFill = isDark ? "#52525b" : "#a1a1aa";
+      const bgFill = themeObj.card;
+      const gridDotFill = themeObj.border;
+      const secondaryFill = themeObj.muted;
 
       const styleMode = Math.floor(rand() * 4);
       const shapes = [];
@@ -515,17 +699,14 @@
       const bio = escapeHTML(rawBio);
       const metaDesc = buildMetaDescription(rawName, rawRole, rawBio);
       const useAvatar = document.getElementById("use-avatar").checked;
-      const theme = document.getElementById("theme").value;
+      const themeKey = document.getElementById("theme").value;
+      const fontKey = document.getElementById("font").value;
       const accent = document.getElementById("accent").value;
 
-      const isDark = theme === "dark";
-      const bg = isDark ? "#09090b" : "#fafafa";
-      const card = isDark ? "#18181b" : "#ffffff";
-      const border = isDark ? "#27272a" : "#e4e4e7";
-      const text = isDark ? "#f4f4f5" : "#18181b";
-      const muted = isDark ? "#a1a1aa" : "#52525b";
+      const t = THEMES[themeKey] || THEMES.light;
+      const f = GOOGLE_FONTS[fontKey] || GOOGLE_FONTS["Inter"];
 
-      const avatarSVG = useAvatar ? generateGeometricInitialSVG(rawName, avatarSeed, accent, isDark) : "";
+      const avatarSVG = useAvatar ? generateGeometricInitialSVG(rawName, avatarSeed, accent, t) : "";
 
       const projectsHTML = projects
         .filter(p => p.title.trim())
@@ -547,12 +728,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="${metaDesc}">
   <title>${name}${role ? " — " + role : ""}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="${f.url}" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: ${bg};
-      color: ${text};
+      font-family: ${f.css};
+      background: ${t.bg};
+      color: ${t.text};
       line-height: 1.6;
       padding: 3rem 1.25rem 2rem;
     }
@@ -568,28 +752,28 @@
       height: 68px;
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid ${border};
+      border: 1px solid ${t.border};
       flex-shrink: 0;
     }
     .avatar svg { width: 100%; height: 100%; display: block; }
     h1 { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
     .role { color: ${accent}; font-weight: 600; font-size: 0.95rem; margin-top: 0.25rem; }
-    .bio { color: ${muted}; margin-top: 0.9rem; font-size: 0.95rem; }
-    h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: ${muted}; margin: 2rem 0 0.85rem; }
+    .bio { color: ${t.muted}; margin-top: 0.9rem; font-size: 0.95rem; }
+    h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: ${t.muted}; margin: 2rem 0 0.85rem; }
     .stack { display: flex; flex-direction: column; gap: 0.75rem; }
     .card {
       display: block;
       text-decoration: none;
       color: inherit;
-      background: ${card};
-      border: 1px solid ${border};
+      background: ${t.card};
+      border: 1px solid ${t.border};
       border-radius: 10px;
       padding: 1rem 1.15rem;
       transition: border-color 0.15s, transform 0.15s;
     }
     .card:hover { border-color: ${accent}; transform: translateY(-1px); }
     .card strong { display: block; font-size: 1rem; margin-bottom: 0.25rem; }
-    .card p { font-size: 0.875rem; color: ${muted}; }
+    .card p { font-size: 0.875rem; color: ${t.muted}; }
     .btn {
       display: block;
       text-align: center;
@@ -598,19 +782,19 @@
       font-size: 0.95rem;
       padding: 0.8rem 1rem;
       border-radius: 8px;
-      background: ${card};
-      color: ${text};
-      border: 1px solid ${border};
+      background: ${t.card};
+      color: ${t.text};
+      border: 1px solid ${t.border};
       transition: border-color 0.15s, background 0.15s;
     }
     .btn:hover { border-color: ${accent}; color: ${accent}; }
     footer {
       margin-top: 3rem;
       padding-top: 1.25rem;
-      border-top: 1px solid ${border};
+      border-top: 1px solid ${t.border};
       text-align: center;
       font-size: 0.8rem;
-      color: ${muted};
+      color: ${t.muted};
     }
     footer a {
       color: inherit;
@@ -634,7 +818,7 @@
     </header>
     ${projectsHTML ? `<section><h2>Projetos em destaque</h2><div class="stack">${projectsHTML}</div></section>` : ""}
     ${linksHTML ? `<section><h2>Links</h2><div class="stack">${linksHTML}</div></section>` : ""}
-    <footer>Página criada através do <a href="https://portfolios.com.br/" target="_blank">portfolios.com.br</a></footer>
+    <footer>Página criada através do <a href="https://portfolios.com.br/">portfolios.com.br</a></footer>
   </main>
 </body>
 </html>`;
@@ -643,12 +827,13 @@
     function render() {
       const rawName = document.getElementById("name").value.trim() || "Seu Nome";
       const useAvatar = document.getElementById("use-avatar").checked;
-      const theme = document.getElementById("theme").value;
+      const themeKey = document.getElementById("theme").value;
       const accent = document.getElementById("accent").value;
       const mini = document.getElementById("avatar-mini-preview");
+      const t = THEMES[themeKey] || THEMES.light;
 
       mini.style.opacity = useAvatar ? "1" : "0.35";
-      mini.innerHTML = generateGeometricInitialSVG(rawName, avatarSeed, accent, theme === "dark");
+      mini.innerHTML = generateGeometricInitialSVG(rawName, avatarSeed, accent, t);
       document.getElementById("preview").srcdoc = buildOutputHTML();
     }
 
