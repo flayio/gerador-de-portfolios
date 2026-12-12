@@ -36,11 +36,6 @@
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 1.15rem 1.5rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
     }
 
     header h1 {
@@ -65,7 +60,15 @@
       margin-top: 0.25rem;
     }
 
-    .actions { display: flex; gap: 0.75rem; }
+    .export-section {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
 
     button {
       cursor: pointer;
@@ -243,10 +246,11 @@
 
     iframe {
       width: 100%;
-      height: 660px;
+      height: 620px;
       border: 1px solid var(--border);
       border-radius: 10px;
       background: #fff;
+      display: block;
     }
   </style>
 </head>
@@ -256,10 +260,6 @@
     <div>
       <h1><a href="https://portfolios.com.br/" id="brand-link">portfolios.com.br</a></h1>
       <h2>Gerador gratuito de mini-portfólio estático (100% no navegador)</h2>
-    </div>
-    <div class="actions">
-      <button type="button" onclick="copyHTML()">Copiar HTML</button>
-      <button type="button" class="primary" onclick="downloadHTML()">Baixar index.html</button>
     </div>
   </header>
 
@@ -342,6 +342,10 @@
     <section class="panel preview-container">
       <h3>Preview ao vivo</h3>
       <iframe id="preview" title="Preview do portfólio"></iframe>
+      <div class="export-section">
+        <button type="button" onclick="copyHTML()">Copiar HTML</button>
+        <button type="button" class="primary" onclick="downloadHTML()">Baixar index.html</button>
+      </div>
     </section>
   </main>
 
