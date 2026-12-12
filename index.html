@@ -11,7 +11,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=JetBrains+Mono:wght@0,400;0,600;0,700;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f4f4f5;
@@ -45,8 +45,8 @@
 
     header h1 {
       font-family: "JetBrains Mono", monospace;
-      font-weight: 700;
-      font-style: italic;
+      font-weight: 600;
+      font-style: normal;
       font-size: 1.65rem;
       line-height: 1.15;
       letter-spacing: -0.03em;
@@ -641,7 +641,7 @@
             </div>
             <input type="text" placeholder="Título do projeto" value="${escapeHTML(p.title)}" oninput="projects[${i}].title=this.value; render()">
             <input type="text" placeholder="Descrição curta (1 a 2 linhas)" value="${escapeHTML(p.desc)}" oninput="projects[${i}].desc=this.value; render()">
-            <input type="url" placeholder="https://..." value="${escapeHTML(p.url)}" oninput="projects[${i}].url=this.value; render()">
+            <input type="url" placeholder="https://google.com/..." value="${escapeHTML(p.url)}" oninput="projects[${i}].url=this.value; render()">
           </div>`;
       });
 
@@ -655,7 +655,7 @@
               <button type="button" class="small remove" onclick="removeLink(${i})">Remover</button>
             </div>
             <input type="text" placeholder="Texto do botão (ex: Instagram)" value="${escapeHTML(l.label)}" oninput="links[${i}].label=this.value; render()">
-            <input type="url" placeholder="https://... ou mailto:..." value="${escapeHTML(l.url)}" oninput="links[${i}].url=this.value; render()">
+            <input type="url" placeholder="https://google.com ou mailto:contato@google.com" value="${escapeHTML(l.url)}" oninput="links[${i}].url=this.value; render()">
           </div>`;
       });
     }
