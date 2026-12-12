@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gerador gratuito e estático de mini-portfólio em HTML único, com avatar geométrico da inicial, preview ao vivo e exportação direta para portfolios.com.br.">
+  <title>Gerador de Mini-Portfólio — portfolios.com.br</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05070d;
+      --bg-elevated: rgba(13, 18, 32, 0.72);
+      --surface: rgba(16, 22, 40, 0.78);
+      --surface-strong: rgba(22, 30, 54, 0.92);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(99, 102, 241, 0.45);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --neon-cyan: #22d3ee;
+      --neon-violet: #a855f7;
+      --primary: #16a34a;
+      --primary-hover: #15803d;
+      --danger: #f43f5e;
+      --mx: 50%;
+      --my: 20%;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    ::selection {
+      background: rgba(34, 211, 238, 0.25);
+      color: #fff;
+    }
+
+    body {
+      font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(900px circle at var(--mx) var(--my), rgba(56, 189, 248, 0.12), transparent 45%),
+        radial-gradient(700px circle at 85% 10%, rgba(168, 85, 247, 0.12), transparent 50%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100dvh;
+      overflow-x: clip;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 10, 19, 0.78);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border-bottom: 1px solid var(--border);
+      padding: 1.1rem 1.75rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .header-inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 600;
+      font-style: normal;
+      font-size: 1.65rem;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+
+    header h1 a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.18s ease, text-shadow 0.2s ease;
+    }
+
+    header h1 a:hover {
+      text-shadow: 0 0 22px color-mix(in srgb, currentColor 55%, transparent);
+    }
+
+    header h2 {
+      font-size: 0.96rem;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      text-wrap: balance;
+    }
+
+    .hud-pill {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      padding: 0.4rem 0.75rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 10px var(--neon-cyan);
+      animation: pulseDot 2.2s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 1.6rem;
+      max-width: 1340px;
+      margin: 1.75rem auto 3rem;
+      padding: 0 1.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      main { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(16px) saturate(135%);
+      -webkit-backdrop-filter: blur(16px) saturate(135%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.6rem;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), transparent 40%, rgba(168, 85, 247, 0.22));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .panel h3 {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--neon-cyan);
+      margin-bottom: 1.1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .field { margin-bottom: 1.05rem; }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: #e2e8f0;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: rgba(9, 13, 25, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--neon-cyan);
+      cursor: pointer;
+    }
+
+    .avatar-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 0.7rem;
+    }
+
+    .avatar-mini-preview {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.12);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(9, 13, 25, 0.85);
+    }
+
+    input[type="text"],
+    input[type="url"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.62rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: rgba(7, 10, 19, 0.78);
+      color: var(--text);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="url"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--neon-cyan);
+      background: rgba(10, 15, 29, 0.95);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16);
+    }
+
+    textarea { resize: vertical; min-height: 76px; }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    input[type="color"] {
+      width: 100%;
+      height: 41px;
+      padding: 3px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: rgba(7, 10, 19, 0.78);
+      cursor: pointer;
+    }
+
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.95rem;
+      margin-bottom: 0.8rem;
+      background: rgba(8, 12, 23, 0.65);
+      transition: border-color 0.2s ease;
+    }
+
+    .list-item:hover {
+      border-color: rgba(168, 85, 247, 0.35);
+    }
+
+    .list-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .list-item input {
+      margin-bottom: 0.55rem;
+      background: rgba(15, 21, 38, 0.85);
+    }
+
+    .list-item input:last-child { margin-bottom: 0; }
+
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.6rem 1.05rem;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(24, 33, 58, 0.85);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      border-color: var(--neon-cyan);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #22c55e, var(--primary));
+      color: #ffffff;
+      border-color: rgba(74, 222, 128, 0.5);
+      box-shadow: 0 8px 24px rgba(22, 163, 74, 0.32);
+    }
+
+    button.primary:hover {
+      background: linear-gradient(135deg, #16a34a, var(--primary-hover));
+      border-color: rgba(134, 239, 172, 0.7);
+      box-shadow: 0 10px 28px rgba(22, 163, 74, 0.45);
+    }
+
+    button.small {
+      padding: 0.38rem 0.72rem;
+      font-size: 0.78rem;
+      border-radius: 7px;
+    }
+
+    button.remove {
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.35);
+      background: rgba(159, 18, 57, 0.2);
+    }
+
+    button.remove:hover {
+      border-color: rgba(251, 113, 133, 0.7);
+      background: rgba(190, 18, 60, 0.32);
+    }
+
+    .preview-container {
+      position: sticky;
+      top: 5.5rem;
+    }
+
+    .preview-frame-wrap {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      background: #090d16;
+    }
+
+    iframe {
+      width: 100%;
+      height: 610px;
+      border: none;
+      background: #fff;
+      display: block;
+    }
+
+    .export-section {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <h1><a href="https://portfolios.com.br/" id="brand-link">portfolios.com.br</a></h1>
+        <h2>Gerador gratuito de mini-portfólio estático (100% no navegador)</h2>
+      </div>
+      <div class="hud-pill" aria-hidden="true">
+        <span class="hud-dot"></span>
+        <span>Zero backend · Live render</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h3>1. Seus dados</h3>
+      <div class="field">
+        <label for="name">Nome ou marca</label>
+        <input type="text" id="name" value="Mariana Costa" oninput="render()">
+      </div>
+      <div class="field">
+        <label for="role">Área de atuação</label>
+        <input type="text" id="role" value="Designer de Produto & Ilustradora" oninput="render()">
+      </div>
+      <div class="field">
+        <label for="bio">Bio curta</label>
+        <textarea id="bio" oninput="render()">Crio interfaces simples e ilustrações vetoriais para produtos digitais em São Paulo.</textarea>
+      </div>
+
+      <div class="field">
+        <div class="checkbox-row">
+          <label class="checkbox-label" for="use-avatar">
+            <input type="checkbox" id="use-avatar" checked onchange="render()">
+            <span>Incluir avatar geométrico da inicial</span>
+          </label>
+          <button type="button" class="small" onclick="randomizeAvatar()">Sortear outro</button>
+        </div>
+        <div class="avatar-controls">
+          <div class="avatar-mini-preview" id="avatar-mini-preview"></div>
+          <span style="font-size: 0.8rem; color: var(--muted);">Usa a primeira letra do nome em formas geométricas SVG.</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="font">Fonte da página (Google Fonts)</label>
+        <select id="font" onchange="render()">
+          <option value="Inter">Inter</option>
+          <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
+          <option value="Space Grotesk" selected>Space Grotesk</option>
+          <option value="Syne">Syne</option>
+          <option value="Playfair Display">Playfair Display</option>
+          <option value="Cormorant Garamond">Cormorant Garamond</option>
+          <option value="DM Sans">DM Sans</option>
+          <option value="Bricolage Grotesque">Bricolage Grotesque</option>
+          <option value="Outfit">Outfit</option>
+          <option value="JetBrains Mono">JetBrains Mono</option>
+        </select>
+      </div>
+
+      <div class="row-2 field">
+        <div>
+          <label for="theme">Tema de cores</label>
+          <select id="theme" onchange="render()">
+            <option value="dark" selected>Escuro (Neutro)</option>
+            <option value="light">Claro (Neutro)</option>
+            <option value="paper">Papel Quente (Claro)</option>
+            <option value="mint">Menta Suave (Claro)</option>
+            <option value="lavender">Lavanda Claro (Claro)</option>
+            <option value="slate">Ardósia (Escuro)</option>
+            <option value="forest">Floresta Profunda (Escuro)</option>
+            <option value="navy">Marinho Noturno (Escuro)</option>
+            <option value="espresso">Carvão Quente (Escuro)</option>
+          </select>
+        </div>
+        <div>
+          <label for="accent">Cor de destaque</label>
+          <input type="color" id="accent" value="#22d3ee" oninput="render()">
+        </div>
+      </div>
+
+      <h3 style="margin-top: 1.5rem;">2. Projetos em destaque</h3>
+      <div id="projects-list"></div>
+      <button type="button" class="small" onclick="addProject()">+ Adicionar projeto</button>
+
+      <h3 style="margin-top: 1.5rem;">3. Links e contato</h3>
+      <div id="links-list"></div>
+      <button type="button" class="small" onclick="addLink()">+ Adicionar link</button>
+    </section>
+
+    <section class="panel preview-container">
+      <h3>Preview ao vivo</h3>
+      <div class="preview-frame-wrap">
+        <iframe id="preview" title="Preview do portfólio"></iframe>
+      </div>
+      <div class="export-section">
+        <button type="button" onclick="copyHTML()">Copiar HTML</button>
+        <button type="button" class="primary" onclick="downloadHTML()">Baixar index.html</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.addEventListener("pointermove", (e) => {
+      const mx = ((e.clientX / window.innerWidth) * 100).toFixed(1) + "%";
+      const my = ((e.clientY / window.innerHeight) * 100).toFixed(1) + "%";
+      document.documentElement.style.setProperty("--mx", mx);
+      document.documentElement.style.setProperty("--my", my);
+    }, { passive: true });
+
+    const brandLink = document.getElementById("brand-link");
+    const hoverPalette = [
+      "#22d3ee", "#a855f7", "#f472b6", "#fb7185",
+      "#fbbf24", "#34d399", "#38bdf8", "#818cf8"
+    ];
+    let lastColorIndex = -1;
+
+    brandLink.addEventListener("mouseenter", () => {
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * hoverPalette.length);
+      } while (idx === lastColorIndex);
+      lastColorIndex = idx;
+      brandLink.style.color = hoverPalette[idx];
+    });
+
+    brandLink.addEventListener("mouseleave", () => {
+      brandLink.style.color = "";
+    });
+
+    const GOOGLE_FONTS = {
+      "Inter": {
+        url: "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap",
+        css: "'Inter', sans-serif"
+      },
+      "Plus Jakarta Sans": {
+        url: "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap",
+        css: "'Plus Jakarta Sans', sans-serif"
+      },
+      "Space Grotesk": {
+        url: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap",
+        css: "'Space Grotesk', sans-serif"
+      },
+      "Syne": {
+        url: "https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&display=swap",
+        css: "'Syne', sans-serif"
+      },
+      "Playfair Display": {
+        url: "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap",
+        css: "'Playfair Display', serif"
+      },
+      "Cormorant Garamond": {
+        url: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap",
+        css: "'Cormorant Garamond', serif"
+      },
+      "DM Sans": {
+        url: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&display=swap",
+        css: "'DM Sans', sans-serif"
+      },
+      "Bricolage Grotesque": {
+        url: "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap",
+        css: "'Bricolage Grotesque', sans-serif"
+      },
+      "Outfit": {
+        url: "https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap",
+        css: "'Outfit', sans-serif"
+      },
+      "JetBrains Mono": {
+        url: "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap",
+        css: "'JetBrains Mono', monospace"
+      }
+    };
+
+    const THEMES = {
+      light: {
+        isDark: false,
+        bg: "#f8fafc",
+        card: "rgba(255, 255, 255, 0.84)",
+        border: "rgba(15, 23, 42, 0.12)",
+        text: "#0f172a",
+        muted: "#475569"
+      },
+      dark: {
+        isDark: true,
+        bg: "#060811",
+        card: "rgba(17, 24, 43, 0.78)",
+        border: "rgba(148, 163, 184, 0.16)",
+        text: "#f8fafc",
+        muted: "#94a3b8"
+      },
+      paper: {
+        isDark: false,
+        bg: "#f5f0e6",
+        card: "rgba(255, 253, 248, 0.88)",
+        border: "rgba(120, 113, 108, 0.22)",
+        text: "#1c1917",
+        muted: "#57534e"
+      },
+      mint: {
+        isDark: false,
+        bg: "#eaf6f0",
+        card: "rgba(255, 255, 255, 0.86)",
+        border: "rgba(15, 118, 110, 0.2)",
+        text: "#06281e",
+        muted: "#2f5e4e"
+      },
+      lavender: {
+        isDark: false,
+        bg: "#f1effb",
+        card: "rgba(255, 255, 255, 0.86)",
+        border: "rgba(99, 102, 241, 0.2)",
+        text: "#18152e",
+        muted: "#4c4673"
+      },
+      slate: {
+        isDark: true,
+        bg: "#0b1120",
+        card: "rgba(30, 41, 59, 0.75)",
+        border: "rgba(148, 163, 184, 0.2)",
+        text: "#f8fafc",
+        muted: "#94a3b8"
+      },
+      forest: {
+        isDark: true,
+        bg: "#07140f",
+        card: "rgba(16, 42, 33, 0.76)",
+        border: "rgba(52, 211, 153, 0.2)",
+        text: "#ecfdf5",
+        muted: "#86efac"
+      },
+      navy: {
+        isDark: true,
+        bg: "#070c1e",
+        card: "rgba(19, 29, 64, 0.76)",
+        border: "rgba(96, 165, 250, 0.22)",
+        text: "#eff6ff",
+        muted: "#93c5fd"
+      },
+      espresso: {
+        isDark: true,
+        bg: "#130f0d",
+        card: "rgba(38, 30, 26, 0.78)",
+        border: "rgba(251, 191, 36, 0.18)",
+        text: "#faf5f0",
+        muted: "#c4b5a5"
+      }
+    };
+
+    let avatarSeed = Math.floor(Math.random() * 1000000);
+
+    const LETTER_GRID = {
+      A: "0111010001111111000110001",
+      B: "1111010001111101000111110",
+      C: "0111110000100001000001111",
+      D: "1111010001100011000111110",
+      E: "1111110000111101000011111",
+      F: "1111110000111101000010000",
+      G: "0111110000101111000101110",
+      H: "1000110001111111000110001",
+      I: "1111100100001000010011111",
+      J: "0011100010000101001001100",
+      K: "1000110010111001001010001",
+      L: "1000010000100001000011111",
+      M: "1000111011101011000110001",
+      N: "1000111001101011001110001",
+      O: "0111010001100011000101110",
+      P: "1111010001111101000010000",
+      Q: "0111010001100011001001101",
+      R: "1111010001111101001010001",
+      S: "0111110000011100000111110",
+      T: "1111100100001000010000100",
+      U: "1000110001100011000101110",
+      V: "1000110001100010101000100",
+      W: "1000110001101011101110001",
+      X: "1000101010001000101010001",
+      Y: "1000101010001000010000100",
+      Z: "1111100010001000100011111",
+      "0": "0111010011101011100101110",
+      "1": "0010001100001000010001110",
+      "2": "0111010001001100100011111",
+      "3": "1111000001011100000111110",
+      "4": "1001010010111110001000010",
+      "5": "1111110000111100000111110",
+      "6": "0111010000111101000101110",
+      "7": "1111100001000100010000100",
+      "8": "0111010001011101000101110",
+      "9": "0111010001011110000101110",
+      "*": "0010001010100010101000100"
+    };
+
+    let projects = [
+      { title: "Redesign App Financeiro", desc: "Simplificação do fluxo de pagamentos e redução de 30% no tempo de tarefa.", url: "https://google.com/projeto1" },
+      { title: "Sistema de Ícones Geométricos", desc: "Biblioteca com 120 ícones vetoriais em grid de 24px.", url: "https://google.com/projeto2" }
+    ];
+
+    let links = [
+      { label: "LinkedIn", url: "https://linkedin.com" },
+      { label: "Behance", url: "https://behance.net" },
+      { label: "E-mail", url: "mailto:contato@google.com" }
+    ];
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0;
+        a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+
+    function getInitialChar(nameStr) {
+      const normalized = String(nameStr || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toUpperCase();
+      const match = normalized.match(/[A-Z0-9]/);
+      return match ? match[0] : "*";
+    }
+
+    function generateGeometricInitialSVG(nameStr, seed, accentColor, themeObj) {
+      const rand = mulberry32(seed);
+      const char = getInitialChar(nameStr);
+      const pattern = LETTER_GRID[char] || LETTER_GRID["*"];
+
+      const grid = 5;
+      const cell = 14;
+      const pad = 15;
+      const size = pad * 2 + grid * cell;
+
+      const bgFill = themeObj.isDark ? "#0d1324" : "#ffffff";
+      const gridDotFill = themeObj.border;
+      const secondaryFill = themeObj.muted;
+
+      const styleMode = Math.floor(rand() * 4);
+      const shapes = [];
+
+      shapes.push(`<rect x="0" y="0" width="${size}" height="${size}" rx="20" fill="${bgFill}"/>`);
+
+      for (let row = 0; row < grid; row++) {
+        for (let col = 0; col < grid; col++) {
+          const active = pattern[row * grid + col] === "1";
+          const x = pad + col * cell;
+          const y = pad + row * cell;
+          const cx = (x + cell / 2).toFixed(1);
+          const cy = (y + cell / 2).toFixed(1);
+
+          if (!active) {
+            if (styleMode === 1 || styleMode === 2) {
+              shapes.push(`<circle cx="${cx}" cy="${cy}" r="1.8" fill="${gridDotFill}"/>`);
+            }
+            continue;
+          }
+
+          const fill = rand() < 0.78 ? accentColor : secondaryFill;
+          const op = (0.86 + rand() * 0.14).toFixed(2);
+          const primitive = styleMode === 2 ? Math.floor(rand() * 3) : styleMode;
+
+          if (primitive === 0) {
+            shapes.push(`<rect x="${x + 1}" y="${y + 1}" width="${cell - 2}" height="${cell - 2}" rx="3" fill="${fill}" opacity="${op}"/>`);
+          } else if (primitive === 1) {
+            const rad = (cell * 0.43).toFixed(1);
+            shapes.push(`<circle cx="${cx}" cy="${cy}" r="${rad}" fill="${fill}" opacity="${op}"/>`);
+          } else if (primitive === 2) {
+            const rot = Math.floor(rand() * 4) * 90;
+            const pts = `${x + 1},${y + cell - 1} ${x + cell - 1},${y + cell - 1} ${x + 1},${y + 1}`;
+            shapes.push(`<polygon points="${pts}" fill="${fill}" opacity="${op}" transform="rotate(${rot} ${cx} ${cy})"/>`);
+          } else {
+            const pts = `${cx},${y + 1} ${x + cell - 1},${cy} ${cx},${y + cell - 1} ${x + 1},${cy}`;
+            shapes.push(`<polygon points="${pts}" fill="${fill}" opacity="${op}"/>`);
+          }
+        }
+      }
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="72" height="72" role="img" aria-label="Avatar inicial ${char}">${shapes.join("")}</svg>`;
+    }
+
+    function randomizeAvatar() {
+      avatarSeed = Math.floor(Math.random() * 1000000);
+      document.getElementById("use-avatar").checked = true;
+      render();
+    }
+
+    function renderInputs() {
+      const pList = document.getElementById("projects-list");
+      pList.innerHTML = "";
+      projects.forEach((p, i) => {
+        pList.innerHTML += `
+          <div class="list-item">
+            <div class="list-item-header">
+              <span>Projeto ${i + 1}</span>
+              <button type="button" class="small remove" onclick="removeProject(${i})">Remover</button>
+            </div>
+            <input type="text" placeholder="Título do projeto" value="${escapeHTML(p.title)}" oninput="projects[${i}].title=this.value; render()">
+            <input type="text" placeholder="Descrição curta (1 a 2 linhas)" value="${escapeHTML(p.desc)}" oninput="projects[${i}].desc=this.value; render()">
+            <input type="url" placeholder="https://google.com/..." value="${escapeHTML(p.url)}" oninput="projects[${i}].url=this.value; render()">
+          </div>`;
+      });
+
+      const lList = document.getElementById("links-list");
+      lList.innerHTML = "";
+      links.forEach((l, i) => {
+        lList.innerHTML += `
+          <div class="list-item">
+            <div class="list-item-header">
+              <span>Link ${i + 1}</span>
+              <button type="button" class="small remove" onclick="removeLink(${i})">Remover</button>
+            </div>
+            <input type="text" placeholder="Texto do botão (ex: Instagram)" value="${escapeHTML(l.label)}" oninput="links[${i}].label=this.value; render()">
+            <input type="url" placeholder="https://google.com ou mailto:contato@google.com" value="${escapeHTML(l.url)}" oninput="links[${i}].url=this.value; render()">
+          </div>`;
+      });
+    }
+
+    function addProject() {
+      projects.push({ title: "", desc: "", url: "" });
+      renderInputs();
+      render();
+    }
+
+    function removeProject(i) {
+      projects.splice(i, 1);
+      renderInputs();
+      render();
+    }
+
+    function addLink() {
+      links.push({ label: "", url: "" });
+      renderInputs();
+      render();
+    }
+
+    function removeLink(i) {
+      links.splice(i, 1);
+      renderInputs();
+      render();
+    }
+
+    function buildMetaDescription(rawName, rawRole, rawBio) {
+      const parts = [];
+      if (rawRole) parts.push(`${rawName} — ${rawRole}`);
+      else parts.push(`Portfólio de ${rawName}`);
+      if (rawBio) parts.push(rawBio);
+      const text = parts.join(". ").replace(/\s+/g, " ").trim();
+      return escapeHTML(text.slice(0, 160));
+    }
+
+    function buildOutputHTML() {
+      const rawName = document.getElementById("name").value.trim() || "Seu Nome";
+      const rawRole = document.getElementById("role").value.trim();
+      const rawBio = document.getElementById("bio").value.trim();
+      const name = escapeHTML(rawName);
+      const role = escapeHTML(rawRole);
+      const bio = escapeHTML(rawBio);
+      const metaDesc = buildMetaDescription(rawName, rawRole, rawBio);
+      const useAvatar = document.getElementById("use-avatar").checked;
+      const themeKey = document.getElementById("theme").value;
+      const fontKey = document.getElementById("font").value;
+      const accent = document.getElementById("accent").value;
+
+      const t = THEMES[themeKey] || THEMES.dark;
+      const f = GOOGLE_FONTS[fontKey] || GOOGLE_FONTS["Space Grotesk"];
+
+      const avatarSVG = useAvatar ? generateGeometricInitialSVG(rawName, avatarSeed, accent, t) : "";
+
+      const projectsHTML = projects
+        .filter(p => p.title.trim())
+        .map(p => `
+      <a class="card" href="${escapeHTML(p.url || '#')}" target="_blank" rel="noopener noreferrer">
+        <strong>${escapeHTML(p.title)}</strong>
+        ${p.desc ? `<p>${escapeHTML(p.desc)}</p>` : ""}
+      </a>`).join("");
+
+      const linksHTML = links
+        .filter(l => l.label.trim())
+        .map(l => `
+      <a class="btn" href="${escapeHTML(l.url || '#')}" target="_blank" rel="noopener noreferrer">${escapeHTML(l.label)}</a>`).join("");
+
+      const gridLineColor = t.isDark ? "rgba(255,255,255,0.035)" : "rgba(15,23,42,0.045)";
+
+      return `<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="${metaDesc}">
+  <title>${name}${role ? " — " + role : ""}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="${f.url}" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: ${f.css};
+      background-color: ${t.bg};
+      background-image:
+        radial-gradient(640px circle at 50% -60px, color-mix(in srgb, ${accent} 22%, transparent), transparent 65%),
+        linear-gradient(to right, ${gridLineColor} 1px, transparent 1px),
+        linear-gradient(to bottom, ${gridLineColor} 1px, transparent 1px);
+      background-size: 100% 100%, 32px 32px, 32px 32px;
+      color: ${t.text};
+      line-height: 1.6;
+      padding: 3rem 1.25rem 2.25rem;
+      min-height: 100dvh;
+    }
+    main { max-width: 580px; margin: 0 auto; }
+    header {
+      margin-bottom: 2.25rem;
+      padding: 1.5rem;
+      border-radius: 18px;
+      background: ${t.card};
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid ${t.border};
+      box-shadow: 0 18px 40px color-mix(in srgb, ${accent} 8%, rgba(0,0,0,0.16));
+    }
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid color-mix(in srgb, ${accent} 45%, ${t.border});
+      box-shadow: 0 0 24px color-mix(in srgb, ${accent} 22%, transparent);
+      flex-shrink: 0;
+    }
+    .avatar svg { width: 100%; height: 100%; display: block; }
+    h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.025em; line-height: 1.18; text-wrap: balance; }
+    .role {
+      color: ${accent};
+      font-weight: 600;
+      font-size: 0.94rem;
+      margin-top: 0.3rem;
+      letter-spacing: 0.01em;
+    }
+    .bio { color: ${t.muted}; margin-top: 1rem; font-size: 0.96rem; }
+    h2 {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: ${t.muted};
+      margin: 2.1rem 0 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    h2::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: ${t.border};
+    }
+    .stack { display: flex; flex-direction: column; gap: 0.8rem; }
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: ${t.card};
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid ${t.border};
+      border-radius: 14px;
+      padding: 1.05rem 1.2rem;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      border-color: ${accent};
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px color-mix(in srgb, ${accent} 16%, rgba(0,0,0,0.18));
+    }
+    .card strong { display: block; font-size: 1.02rem; margin-bottom: 0.28rem; }
+    .card p { font-size: 0.88rem; color: ${t.muted}; }
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.05rem;
+      border-radius: 12px;
+      background: ${t.card};
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: ${t.text};
+      border: 1px solid ${t.border};
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover {
+      border-color: ${accent};
+      color: ${accent};
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px color-mix(in srgb, ${accent} 15%, rgba(0,0,0,0.14));
+    }
+    footer {
+      margin-top: 3.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid ${t.border};
+      text-align: center;
+      font-size: 0.82rem;
+      color: ${t.muted};
+    }
+    footer a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    footer a:hover { color: ${accent}; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="identity">
+        ${avatarSVG ? `<div class="avatar">${avatarSVG}</div>` : ""}
+        <div>
+          <h1>${name}</h1>
+          ${role ? `<p class="role">${role}</p>` : ""}
+        </div>
+      </div>
+      ${bio ? `<p class="bio">${bio}</p>` : ""}
+    </header>
+    ${projectsHTML ? `<section><h2>Projetos em destaque</h2><div class="stack">${projectsHTML}</div></section>` : ""}
+    ${linksHTML ? `<section><h2>Links</h2><div class="stack">${linksHTML}</div></section>` : ""}
+    <footer>Página criada no <a href="https://portfolios.com.br/">portfolios.com.br</a></footer>
+  </main>
+</body>
+</html>`;
+    }
+
+    function render() {
+      const rawName = document.getElementById("name").value.trim() || "Seu Nome";
+      const useAvatar = document.getElementById("use-avatar").checked;
+      const themeKey = document.getElementById("theme").value;
+      const accent = document.getElementById("accent").value;
+      const mini = document.getElementById("avatar-mini-preview");
+      const t = THEMES[themeKey] || THEMES.dark;
+
+      mini.style.opacity = useAvatar ? "1" : "0.35";
+      mini.innerHTML = generateGeometricInitialSVG(rawName, avatarSeed, accent, t);
+      document.getElementById("preview").srcdoc = buildOutputHTML();
+    }
+
+    function downloadHTML() {
+      const blob = new Blob([buildOutputHTML()], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function copyHTML() {
+      navigator.clipboard.writeText(buildOutputHTML()).then(() => {
+        alert("Código HTML copiado para a área de transferência.");
+      });
+    }
+
+    renderInputs();
+    render();
+  </script>
+</body>
+</html>
