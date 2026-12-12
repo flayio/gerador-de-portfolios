@@ -19,7 +19,8 @@
       --border: #e4e4e7;
       --text: #18181b;
       --muted: #71717a;
-      --primary: #18181b;
+      --primary: #16a34a;
+      --primary-hover: #15803d;
       --danger: #dc2626;
     }
 
@@ -80,7 +81,7 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      transition: opacity 0.15s;
+      transition: opacity 0.15s, background-color 0.15s;
     }
 
     button:hover { opacity: 0.85; }
@@ -89,6 +90,12 @@
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
+    }
+
+    button.primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      opacity: 1;
     }
 
     button.small {
@@ -825,7 +832,7 @@
     </header>
     ${projectsHTML ? `<section><h2>Projetos em destaque</h2><div class="stack">${projectsHTML}</div></section>` : ""}
     ${linksHTML ? `<section><h2>Links</h2><div class="stack">${linksHTML}</div></section>` : ""}
-    <footer>Página criada através do <a href="https://portfolios.com.br/">portfolios.com.br</a></footer>
+    <footer>Página criada no <a href="https://portfolios.com.br/">portfolios.com.br</a></footer>
   </main>
 </body>
 </html>`;
